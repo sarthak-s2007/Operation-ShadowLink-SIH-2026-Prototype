@@ -88,12 +88,22 @@ export default function Navbar() {
   const activePersonaObj = PERSONA_OPTIONS.find((p) => p.id === persona) || PERSONA_OPTIONS[0];
   const PersonaIcon = activePersonaObj.icon;
 
+  const handleGoToHero = (e: React.MouseEvent) => {
+    if (pathname === '/') {
+      const el = document.getElementById('main-landing-container');
+      if (el) {
+        e.preventDefault();
+        el.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <header className="bg-zinc-950 border-b border-zinc-800 text-slate-200 select-none z-50 flex-shrink-0">
       <div className="flex items-center justify-between px-3 py-2">
         {/* Brand & Operation Identifier */}
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2.5 group">
+          <Link href="/" onClick={handleGoToHero} className="flex items-center gap-2.5 group" title="Return to Hero & Mission Overview">
             <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-950/60 border border-cyan-500/50 text-cyan-400 group-hover:border-cyan-400 transition-all">
               <ShieldAlert className="w-4 h-4 text-cyan-400" />
               <span className="absolute -top-1 -right-1 flex h-2 w-2">

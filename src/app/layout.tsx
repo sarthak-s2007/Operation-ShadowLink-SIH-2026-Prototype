@@ -14,11 +14,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-zinc-950 text-slate-200 antialiased h-screen flex flex-col overflow-hidden font-sans">
+    <html lang="en" className="dark scroll-smooth">
+      <body className="bg-zinc-950 text-slate-200 antialiased min-h-screen flex flex-col font-sans">
         <PersonaProvider>
           <Navbar />
-          <main className="flex-1 min-h-0 overflow-hidden">
+          <main className="flex-1 flex flex-col">
             {children}
           </main>
         </PersonaProvider>

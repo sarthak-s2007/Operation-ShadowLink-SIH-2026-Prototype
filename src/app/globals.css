@@ -3,12 +3,12 @@
 @layer base {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #27272a #09090b;
+    scrollbar-color: #06b6d4 #18181b;
   }
 
   *::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   *::-webkit-scrollbar-track {
@@ -16,12 +16,13 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background: #27272a;
-    border-radius: 3px;
+    background: #0e7490;
+    border-radius: 4px;
+    border: 1px solid #06b6d4;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: #06b6d4;
   }
 
   body {
