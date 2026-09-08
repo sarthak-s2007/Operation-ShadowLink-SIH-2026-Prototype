@@ -348,13 +348,17 @@ export default function FieldOfficerDashboard({ onSelectNodeForGraph }: FieldOff
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {locations.map((loc) => {
-            // Find who was seen at this location
-            const seenEdges = networkData.edges.filter(
-              (e) => e.target === loc.id && e.type === 'SEEN_AT'
+            // Find unique suspects seen at this location
+            const seenSuspectIds = Array.from(
+              new Set(
+                networkData.edges
+                  .filter((e) => e.target === loc.id && e.type === 'SEEN_AT')
+                  .map((e) => e.source)
+              )
             );
-            const seenSuspects = seenEdges.map((e) =>
-              networkData.nodes.find((n) => n.id === e.source)
-            ).filter(Boolean);
+            const seenSuspects = seenSuspectIds
+              .map((id) => networkData.nodes.find((n) => n.id === id))
+              .filter((n): n is NetworkNode => Boolean(n));
 
             return (
               <div
@@ -383,9 +387,9 @@ export default function FieldOfficerDashboard({ onSelectNodeForGraph }: FieldOff
                     Suspects Logged on Premises ({seenSuspects.length}):
                   </span>
                   <div className="flex flex-wrap gap-1.5 pt-0.5">
-                    {seenSuspects.map((s: any) => (
+                    {seenSuspects.map((s, idx) => (
                       <span
-                        key={s.id}
+                        key={`${loc.id}-${s.id}-${idx}`}
                         className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-zinc-800 text-slate-300 border border-zinc-700"
                       >
                         {s.name || s.label} ({s.role || s.id})
