@@ -103,3 +103,59 @@ shadow-link/
 ├── public/                        # Static assets & icons
 ├── package.json                   # Dependencies & build scripts
 └── README.md
+```
+
+## 5. Development Server & Setup Guide
+
+Follow these steps to run the Operation ShadowLink dashboard locally on your machine.
+
+### Prerequisites
+* **Node.js**: `v18.17.0` or higher ([Download Node.js](https://nodejs.org/))
+* **Package Manager**: `npm` (included with Node.js)
+* **Git**: Installed on your system
+
+---
+
+### Step-by-Step Launch Instructions
+
+#### 1. Clone & Open the Repository
+```bash
+git clone [https://github.com/sarthak-s2007/Operation-ShadowLink-SIH-2026-Prototype.git](https://github.com/sarthak-s2007/Operation-ShadowLink-SIH-2026-Prototype.git)
+cd Operation-ShadowLink-SIH-2026-Prototype
+```
+
+#### 2. Install Dependencies
+Run the following command once to install all frontend libraries and graph dependencies:
+```bash
+npm install
+```
+
+#### 3. Start the Local Development Server
+Launch the Next.js development server:
+```bash
+npm run dev
+```
+
+#### 4. Access the Platform
+Once the terminal outputs:
+```text
+▲ Next.js 15.x.x
+- Local:        http://localhost:3000
+- Network:      http://<local-ip>:3000
+- Environments: .env
+
+✓ Ready in 1200ms
+```
+Open your browser and navigate to:
+👉 **`http://localhost:3000`**
+
+---
+
+### Useful Commands
+
+| Command | Action |
+| :--- | :--- |
+| `npm run dev` | Starts the hot-reloading development server on port `3000`. |
+| `npm run build` | Compiles the production build and validates TypeScript types. |
+| `npm run start` | Runs the compiled production server. |
+| `npm run lint` | Checks the codebase for linting errors. |
