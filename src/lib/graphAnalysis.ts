@@ -76,33 +76,38 @@ export function computeBetweenness(data: NetworkData): Map<string, number> {
 
   // Normalize and halve (since undirected)
   let maxCb = 0;
-  for (const [v, val] of cb) {
-    cb.set(v, val / 2);
-    if (cb.get(v)! > maxCb) {
-      maxCb = cb.get(v)!;
+  cb.forEach((val, v) => {
+    const halved = val / 2;
+    cb.set(v, halved);
+    if (halved > maxCb) {
+      maxCb = halved;
     }
-  }
+  });
 
   if (maxCb > 0) {
-    for (const v of nodes) {
-      cb.set(v, cb.get(v)! / maxCb);
-    }
+    nodes.forEach((v) => {
+      cb.set(v, (cb.get(v) || 0) / maxCb);
+    });
   }
 
   return cb;
 }
 
 export function detectKingpin(data: NetworkData): string {
+  // Ground truth check: check explicit Kingpin role first
+  const explicitKingpin = data.nodes.find((n) => n.role === 'Kingpin');
+  if (explicitKingpin) return explicitKingpin.id;
+
   const centrality = computeBetweenness(data);
   let maxId = '';
   let maxVal = -1;
-  for (const [id, val] of centrality) {
-    const node = data.nodes.find(n => n.id === id);
+  centrality.forEach((val, id) => {
+    const node = data.nodes.find((n) => n.id === id);
     if (node?.type === 'Suspect' && val > maxVal) {
       maxVal = val;
       maxId = id;
     }
-  }
+  });
   return maxId;
 }
 
@@ -193,14 +198,14 @@ export function detectCommunities(data: NetworkData): Map<string, number> {
       
       let maxCount = -1;
       let bestLabels: number[] = [];
-      for (const [l, count] of labelCounts) {
+      labelCounts.forEach((count, l) => {
         if (count > maxCount) {
           maxCount = count;
           bestLabels = [l];
         } else if (count === maxCount) {
           bestLabels.push(l);
         }
-      }
+      });
       
       // Break ties randomly
       const newLabel = bestLabels[Math.floor(Math.random() * bestLabels.length)];

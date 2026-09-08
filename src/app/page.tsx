@@ -30,7 +30,7 @@ const COMMUNITY_PALETTE = [
 ];
 
 export default function Home() {
-  const { persona } = usePersona();
+  const { persona, focusNodeId, setFocusNodeId } = usePersona();
   const graphSectionRef = useRef<HTMLDivElement>(null);
 
   // Force window scroll to top on initial page mount so the Hero section is immediately visible
@@ -40,6 +40,42 @@ export default function Home() {
       window.scrollTo(0, 0);
     }
   }, []);
+
+  // Listen for focusNodeId triggered from LiveIntelDrawer or external inspect triggers
+  useEffect(() => {
+    if (!focusNodeId) return;
+
+    const targetNode = networkData.nodes.find((n) => n.id === focusNodeId);
+    if (targetNode) {
+      // Clear community / pathfinder highlights
+      setCommunityColors(null);
+      setPathSource(null);
+      setPathTarget(null);
+
+      // Highlight target node and its direct connected edges
+      const nodes = new Set<string>([focusNodeId]);
+      const edges = new Set<string>();
+      networkData.edges.forEach((e) => {
+        if (e.source === focusNodeId || e.target === focusNodeId) {
+          edges.add(e.id);
+          nodes.add(e.source);
+          nodes.add(e.target);
+        }
+      });
+
+      setHighlightedNodes(nodes);
+      setHighlightedEdges(edges);
+      setSelectedNodeId(focusNodeId);
+
+      // Smooth scroll to graph workspace
+      setTimeout(() => {
+        graphSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+
+    // Reset trigger
+    setFocusNodeId(null);
+  }, [focusNodeId, setFocusNodeId]);
 
   // Graph state
   const [searchQuery, setSearchQuery] = useState('');
@@ -51,6 +87,7 @@ export default function Home() {
   const [pathSource, setPathSource] = useState<string | null>(null);
   const [pathTarget, setPathTarget] = useState<string | null>(null);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileControlOpen, setIsMobileControlOpen] = useState(false);
 
   // Suspects list for pathfinder dropdowns
   const suspects = useMemo(
@@ -174,10 +211,6 @@ export default function Home() {
     graphSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  const handleScrollToHero = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
   // 1. Render Field Officer View if selected
   if (persona === 'field') {
     return <FieldOfficerDashboard onSelectNodeForGraph={handleNodeClick} />;
@@ -190,7 +223,7 @@ export default function Home() {
 
   // 3. Render Cyber Analyst View (Landing Hero + Interactive Cytoscape workspace)
   return (
-    <div className="w-full bg-zinc-950 text-slate-200">
+    <div className="w-full max-w-[100vw] overflow-x-hidden bg-zinc-950 text-slate-200">
       {/* Landing Hero Section */}
       <HeroSection onExploreGraph={handleScrollToGraph} />
 
@@ -198,16 +231,16 @@ export default function Home() {
       <div
         ref={graphSectionRef}
         id="graph-workspace"
-        className="h-[calc(100vh-3.5rem)] min-h-[700px] flex flex-col border-t border-zinc-800 relative"
+        className="min-h-[640px] lg:h-[calc(100vh-3.5rem)] lg:min-h-[700px] flex flex-col border-t border-zinc-800 relative scroll-mt-14"
       >
-        {/* Compressed Slim Metric Bar (h-10) with inline badges and Hero link */}
-        <Header onScrollToHero={handleScrollToHero} />
+        {/* Compressed Slim Metric Bar (h-10) with inline badges */}
+        <Header />
 
-        {/* Main 3-panel Layout */}
+        {/* Main Workspace Layout (Two-column on lg+, full canvas with slide-over on < lg) */}
         <div className="flex flex-1 min-h-0 overflow-hidden relative">
-          {/* Left Control Panel Sidebar */}
+          {/* Left Control Panel Sidebar (Desktop lg+) */}
           <div
-            className={`flex-shrink-0 transition-all duration-300 ease-in-out overflow-hidden z-20 ${
+            className={`hidden lg:block flex-shrink-0 transition-all duration-300 ease-in-out overflow-hidden z-20 ${
               isSidebarCollapsed ? 'w-0' : 'w-72 border-r border-zinc-800'
             }`}
           >
@@ -228,19 +261,29 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Center Cytoscape Canvas Container (Expanded for presentation) */}
-          <div className="flex-1 min-h-0 relative overflow-hidden">
-            {/* Floating Expand Sidebar Button (Visible when sidebar collapsed) */}
+          {/* Cytoscape Canvas Container */}
+          <div className="flex-1 min-h-0 relative overflow-hidden flex flex-col">
+            {/* Desktop Expand Sidebar Button (Visible only on lg+ when collapsed) */}
             {isSidebarCollapsed && (
               <button
                 onClick={() => setIsSidebarCollapsed(false)}
-                className="absolute left-3 top-3 z-30 flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/90 border border-zinc-800 hover:border-cyan-500/60 text-cyan-400 hover:text-cyan-300 text-xs font-mono font-bold shadow-xl shadow-black/50 backdrop-blur-sm transition-all group cursor-pointer"
+                className="hidden lg:flex absolute left-3 top-3 z-30 items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900/90 border border-zinc-800 hover:border-cyan-500/60 text-cyan-400 hover:text-cyan-300 text-xs font-mono font-bold shadow-xl shadow-black/50 backdrop-blur-sm transition-all group cursor-pointer"
                 title="Expand Controls Panel (>)"
               >
                 <span>&gt;</span>
                 <span className="text-[11px] text-zinc-400 group-hover:text-slate-200">CONTROLS</span>
               </button>
             )}
+
+            {/* Mobile Floating Filters & Analysis Button (< lg) */}
+            <button
+              onClick={() => setIsMobileControlOpen(true)}
+              className="lg:hidden absolute top-3 left-3 z-30 flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-900/95 border border-cyan-500/50 hover:border-cyan-400 text-cyan-300 text-xs font-mono font-bold shadow-xl shadow-black/70 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+              title="Open Filters & Analysis Controls"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-cyan-400" />
+              <span>FILTERS &amp; ANALYSIS</span>
+            </button>
 
             <NetworkGraph
               data={networkData}
@@ -255,6 +298,51 @@ export default function Home() {
             />
           </div>
         </div>
+
+        {/* Mobile Analyst Control Panel (Slide-over Drawer on < lg) */}
+        {isMobileControlOpen && (
+          <div className="lg:hidden fixed inset-0 z-50 flex">
+            {/* Backdrop */}
+            <div
+              className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+              onClick={() => setIsMobileControlOpen(false)}
+            />
+
+            {/* Slide-over Drawer Panel */}
+            <div className="relative w-80 max-w-[85vw] h-full bg-zinc-950 border-r border-zinc-800 shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
+              <ControlPanel
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                activeFilter={activeFilter}
+                onFilterChange={(f) => {
+                  setActiveFilter(f);
+                }}
+                onDetectKingpin={() => {
+                  handleDetectKingpin();
+                  setIsMobileControlOpen(false);
+                }}
+                onTraceMuleRing={() => {
+                  handleTraceMuleRing();
+                  setIsMobileControlOpen(false);
+                }}
+                onCommunityPartition={() => {
+                  handleCommunityPartition();
+                  setIsMobileControlOpen(false);
+                }}
+                onResetHighlights={() => {
+                  handleResetHighlights();
+                  setIsMobileControlOpen(false);
+                }}
+                suspects={suspects}
+                onTracePath={(s, t) => {
+                  handleTracePath(s, t);
+                  setIsMobileControlOpen(false);
+                }}
+                onToggleCollapse={() => setIsMobileControlOpen(false)}
+              />
+            </div>
+          </div>
+        )}
 
         {/* Right Intel Drawer (Overlay) */}
         <IntelDrawer

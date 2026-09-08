@@ -287,6 +287,9 @@ export default function NetworkGraph({
         minZoom: 0.2,
         maxZoom: 4,
         wheelSensitivity: 0.3,
+        userZoomingEnabled: true,
+        userPanningEnabled: true,
+        boxSelectionEnabled: false,
       });
 
       cy.on('tap', 'node', (evt) => {
@@ -474,13 +477,14 @@ export default function NetworkGraph({
 
   return (
     <div
-      className="relative w-full h-full bg-zinc-950 overflow-hidden"
+      className="relative w-full h-full min-h-[60vh] lg:min-h-0 bg-zinc-950 overflow-hidden"
       style={{
         backgroundImage: 'radial-gradient(rgba(6, 182, 212, 0.12) 1px, transparent 0)',
         backgroundSize: '20px 20px',
+        touchAction: 'none',
       }}
     >
-      <div ref={containerRef} className="w-full h-full" />
+      <div ref={containerRef} className="w-full h-full min-h-[60vh] lg:min-h-0" />
 
       {/* Zoom toolbar */}
       <div className="absolute bottom-4 right-4 flex flex-col gap-1.5">

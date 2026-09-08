@@ -22,7 +22,7 @@ interface HeroSectionProps {
 
 export default function HeroSection({ onExploreGraph }: HeroSectionProps) {
   return (
-    <section className="relative w-full min-h-[720px] overflow-hidden border-b border-zinc-800 bg-zinc-950 text-slate-100 select-none flex flex-col justify-center">
+    <section className="relative w-full min-h-[640px] sm:min-h-[720px] overflow-hidden overflow-x-hidden border-b border-zinc-800 bg-zinc-950 text-slate-100 select-none flex flex-col justify-center">
       {/* ── Background Video with Dark Overlay ── */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
@@ -48,35 +48,35 @@ export default function HeroSection({ onExploreGraph }: HeroSectionProps) {
       </div>
 
       {/* ── Main Hero Content ── */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        <div className="flex flex-col items-center text-center space-y-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+        <div className="flex flex-col items-center text-center space-y-5 sm:space-y-6">
           {/* SIH 2026 Problem Statement Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/50 bg-cyan-950/80 px-4 py-1.5 backdrop-blur-md shadow-lg shadow-cyan-500/20">
-            <ShieldAlert className="h-4 w-4 text-cyan-400 animate-pulse" />
-            <span className="text-[11px] font-mono font-bold tracking-wider text-cyan-300 uppercase">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/50 bg-cyan-950/80 px-3.5 sm:px-4 py-1.5 backdrop-blur-md shadow-lg shadow-cyan-500/20">
+            <ShieldAlert className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-cyan-400 animate-pulse" />
+            <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider text-cyan-300 uppercase">
               SIH 2026 Problem Statement: SIH26189
             </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 hidden sm:inline" />
             <span className="text-[11px] font-mono text-zinc-300 uppercase hidden sm:inline">
               NCRB Intelligence Workbench
             </span>
           </div>
 
-          {/* Headline */}
-          <div className="space-y-2 max-w-4xl">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase leading-tight font-sans">
+          {/* Headline (Responsive: text-2xl sm:text-4xl md:text-6xl) */}
+          <div className="space-y-1 sm:space-y-2 max-w-4xl">
+            <h1 className="text-2xl sm:text-4xl md:text-6xl font-black tracking-tight uppercase leading-tight font-sans">
               <span className="block text-slate-100 drop-shadow-lg">Operation</span>
               <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-blue-500 bg-clip-text text-transparent drop-shadow-sm">
                 ShadowLink
               </span>
             </h1>
-            <p className="text-sm sm:text-base lg:text-lg font-mono text-cyan-400 font-medium tracking-wide drop-shadow">
-              AI-Powered Criminal Network Analysis & Forensic Graph Engine
+            <p className="text-xs sm:text-base lg:text-lg font-mono text-cyan-400 font-medium tracking-wide drop-shadow">
+              AI-Powered Criminal Network Analysis &amp; Forensic Graph Engine
             </p>
           </div>
 
           {/* Mission Description */}
-          <p className="max-w-3xl text-xs sm:text-sm lg:text-base text-zinc-200 leading-relaxed text-balance drop-shadow">
+          <p className="max-w-3xl text-xs sm:text-sm lg:text-base text-zinc-200 leading-relaxed text-balance drop-shadow px-2 sm:px-0">
             Engineered for the <strong>National Crime Records Bureau (NCRB)</strong> to neutralize organized
             crime syndicates. Deploys <strong>Betweenness Centrality (Brandes Algorithm)</strong> to isolate insulated
             kingpins, automated <strong>DFS Cycle Detection</strong> to expose circular Hawala mule loops, and
@@ -84,11 +84,11 @@ export default function HeroSection({ onExploreGraph }: HeroSectionProps) {
             tamper-evident electronic courtroom evidence.
           </p>
 
-          {/* Call-to-Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          {/* Call-to-Action Buttons (Stack nicely on mobile) */}
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2 w-full max-w-sm sm:max-w-none">
             <button
               onClick={onExploreGraph}
-              className="group flex items-center gap-2.5 rounded-lg bg-cyan-400 px-6 py-3 text-xs sm:text-sm font-bold text-black hover:bg-cyan-300 transition-all shadow-xl shadow-cyan-500/30 active:scale-95 cursor-pointer"
+              className="group flex items-center justify-center gap-2.5 rounded-lg bg-cyan-400 px-5 sm:px-6 py-3 text-xs sm:text-sm font-bold text-black hover:bg-cyan-300 transition-all shadow-xl shadow-cyan-500/30 active:scale-95 cursor-pointer w-full sm:w-auto"
             >
               <Network className="h-4 w-4 text-black group-hover:rotate-12 transition-transform" />
               <span>Launch Interactive Canvas</span>
@@ -97,16 +97,16 @@ export default function HeroSection({ onExploreGraph }: HeroSectionProps) {
 
             <Link
               href="/evidence"
-              className="flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/90 px-5 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:border-cyan-500/40 hover:bg-zinc-800 transition-all shadow-md"
+              className="flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900/90 px-5 py-3 text-xs sm:text-sm font-semibold text-slate-200 hover:border-cyan-500/40 hover:bg-zinc-800 transition-all shadow-md w-full sm:w-auto"
             >
               <FileSearch className="h-4 w-4 text-cyan-400" />
-              <span>FIR Ingestion & NLP</span>
+              <span>FIR Ingestion &amp; NLP</span>
               <ChevronRight className="h-4 w-4 text-zinc-500" />
             </Link>
 
             <Link
               href="/records"
-              className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-slate-200 hover:border-zinc-700 transition-all"
+              className="flex items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/90 px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-slate-200 hover:border-zinc-700 transition-all w-full sm:w-auto"
             >
               <Users className="h-4 w-4 text-amber-400" />
               <span>Suspect Registry</span>
@@ -114,22 +114,22 @@ export default function HeroSection({ onExploreGraph }: HeroSectionProps) {
           </div>
 
           {/* Quick Telemetry Indicator */}
-          <div className="flex items-center gap-6 pt-1 text-[11px] font-mono text-zinc-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-1 text-[11px] font-mono text-zinc-400">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
               <span className="text-emerald-400 font-semibold">Active Syndicate: Rajan-Malik Network</span>
             </span>
             <span className="hidden sm:inline">•</span>
-            <span className="hidden sm:inline">48 Graph Nodes</span>
+            <span>48 Graph Nodes</span>
             <span className="hidden sm:inline">•</span>
-            <span className="hidden sm:inline">104 Inter-Entity Edges</span>
+            <span>104 Inter-Entity Edges</span>
             <span className="hidden sm:inline">•</span>
             <span className="hidden sm:inline">Section 63 BSA Certified</span>
           </div>
         </div>
 
-        {/* ── 4 Feature Highlight Cards ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        {/* ── 4 Feature Highlight Cards (1-col mobile, 2-col tablet, 4-col desktop) ── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-10 sm:mt-12">
           {/* Card 1: Graph Analytics */}
           <div className="group rounded-xl border border-zinc-800/90 bg-zinc-900/80 p-5 backdrop-blur-md hover:border-cyan-500/40 hover:bg-zinc-900/95 transition-all shadow-lg">
             <div className="flex items-center justify-between mb-3">

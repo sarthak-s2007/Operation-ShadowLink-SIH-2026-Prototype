@@ -118,7 +118,7 @@ export default function IntelDrawer({ node, connectedEdges, allNodes, onClose }:
   return (
     <>
       <div
-        className={`fixed top-0 right-0 h-full w-96 bg-zinc-950 border-l border-zinc-800 shadow-2xl shadow-black/50 z-50 transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full sm:w-96 max-w-full bg-zinc-950 border-l border-zinc-800 shadow-2xl shadow-black/50 z-50 transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         } flex flex-col`}
       >
