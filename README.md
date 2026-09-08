@@ -32,6 +32,13 @@ ShadowLink adapts its operational surface through a unified **Role-Based Persona
   * Aggregate financial interdiction volume and asset recovery metrics.
   * Strategic decision support for cross-jurisdiction task forces.
 
+### Interactive UI & Presentation Features
+
+* **Cinematic Video Hero Landing:** Background globe telemetry with a single-click smooth scroll into the tactical Cytoscape workspace (`Launch Interactive Canvas`).
+* **Live Intel Flyout Drawer:** Top-right slide-out drawer rendering simulated, real-time tactical feeds from I4C, 1930 Cyber Fraud Helpline, IMEI-hopping tracking, and inter-state lookout alerts.
+* **Sticky Navigation & Return to Top:** Persistent tactical navigation bar for seamless page jumping and a floating corner back-to-top trigger.
+* **Full Mobile & Tablet Responsiveness:** Collapsible analyst control sheet, horizontal telemetry ribbons, and responsive Cytoscape touch controls without altering the desktop experience.
+
 ---
 
 ## 3. System Architecture
@@ -118,25 +125,29 @@ Follow these steps to run the Operation ShadowLink dashboard locally on your mac
 
 ### Step-by-Step Launch Instructions
 
-#### 1. Clone & Open the Repository
+#### 1. Clone & Enter the Repository
 ```bash
 git clone [https://github.com/sarthak-s2007/Operation-ShadowLink-SIH-2026-Prototype.git](https://github.com/sarthak-s2007/Operation-ShadowLink-SIH-2026-Prototype.git)
 cd Operation-ShadowLink-SIH-2026-Prototype
 ```
 
-#### 2. Install Dependencies
-Run the following command once to install all frontend libraries and graph dependencies:
+#### 2. Verify Static Assets (Background Video)
+The interactive hero section uses a looped globe visualization:
+```text
+public/hero-bg.mp4
+```
+> **Note on Media Assets:** `hero-bg.mp4` is already committed and bundled directly within the `public/` directory. No external CDN configuration or extra video downloads are required after cloning.
+
+#### 3. Install Dependencies
 ```bash
 npm install
 ```
 
-#### 3. Start the Local Development Server
-Launch the Next.js development server:
+#### 4. Run the Development Server
 ```bash
 npm run dev
 ```
 
-#### 4. Access the Platform
 Once the terminal outputs:
 ```text
 ▲ Next.js 15.x.x
@@ -151,11 +162,27 @@ Open your browser and navigate to:
 
 ---
 
-### Useful Commands
+### Running via Antigravity IDE
 
-| Command | Action |
+If you are developing inside the **Antigravity** environment:
+
+1. **Launch Antigravity**: Open the application from your desktop launcher.
+2. **Open Workspace**: Go to `File` → `Open Folder...` and select the project directory.
+3. **Start Server**:
+   * Open the built-in terminal (`Ctrl + ~`) and run `npm run dev`, or
+   * Prompt the assistant directly: *"Start the development server."*
+4. Open **`http://localhost:3000`** in your browser.
+
+---
+
+### Production Verification & Quality Audit Commands
+
+Run these commands before demonstrations to ensure zero runtime or build errors:
+
+| Command | Purpose |
 | :--- | :--- |
 | `npm run dev` | Starts the hot-reloading development server on port `3000`. |
-| `npm run build` | Compiles the production build and validates TypeScript types. |
-| `npm run start` | Runs the compiled production server. |
-| `npm run lint` | Checks the codebase for linting errors. |
+| `npx tsc --noEmit` | Strict TypeScript compiler check; verifies type safety with zero runtime code emit. |
+| `npm run build` | Tests production compilation, verifies route generation, and checks for hydration errors. |
+| `npm run start` | Runs the compiled production build locally for offline, lag-free evaluations. |
+| `npm run lint` | Runs ESLint to check for code standard violations. |
